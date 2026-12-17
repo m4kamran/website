@@ -7,12 +7,12 @@ const email = 'm4kamran008@gmail.com';
 const name = 'Muhammad Kamran';
 
 const files = [
-  { id: 'top', file: 'kamran.ts', icon: 'TS', kind: 'ts', short: 'kamran' },
-  { id: 'about', file: 'README.md', icon: 'M', kind: 'md', short: 'about' },
-  { id: 'work', file: 'experience.ts', icon: 'TS', kind: 'ts', short: 'work' },
-  { id: 'health', file: 'health://kamran', icon: '+', kind: 'health', short: 'skills' },
-  { id: 'projects', file: 'projects.lua', icon: 'L', kind: 'lua', short: 'projects' },
-  { id: 'contact', file: 'contact.sh', icon: '$', kind: 'sh', short: 'contact' },
+  { id: 'top', file: 'kamran.ts', icon: 'TS', kind: 'ts' },
+  { id: 'about', file: 'README.md', icon: 'M', kind: 'md' },
+  { id: 'work', file: 'experience.ts', icon: 'TS', kind: 'ts' },
+  { id: 'health', file: 'health://kamran', icon: '+', kind: 'health' },
+  { id: 'projects', file: 'projects.lua', icon: 'L', kind: 'lua' },
+  { id: 'contact', file: 'contact.sh', icon: '$', kind: 'sh' },
 ];
 
 const experiences = [
@@ -130,18 +130,6 @@ const nameChars = [...name];
   <a class="skip-link" href="#main-buffer">Skip to content</a>
 
   <div class="shell">
-    <header class="tabline">
-      <a class="workspace" href="#top"><span class="dim">~/</span>kamran.pro</a>
-      <nav class="buffers" aria-label="Sections">
-        {files.map((f, i) => (
-          <a href={`#${f.id}`} data-nav={f.id} class:list={[{ 'is-active': i === 0 }]}>
-            <i class:list={['ico', f.kind]}>{f.icon}</i>{f.short}
-          </a>
-        ))}
-      </nav>
-      <span class="branch"><i aria-hidden="true">⎇</i> main</span>
-    </header>
-
     <div class="layout">
       <aside class="explorer" aria-label="File explorer">
         <p class="pane-title">EXPLORER</p>
@@ -433,7 +421,6 @@ const nameChars = [...name];
         treeCursor.style.transform = `translateY(${active.offsetTop}px)`;
         treeCursor.style.height = `${active.offsetHeight}px`;
       }
-      document.querySelector('.buffers a.is-active')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     };
 
     let ticking = false;

@@ -25,7 +25,6 @@
   --error: #e08585;
 
   --font: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --tabline: 38px;
   --winbar: 34px;
   --statusline: 26px;
   --cmdline: 24px;
@@ -47,7 +46,7 @@ html {
   background: var(--bg);
   color: var(--fg);
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--tabline) + var(--winbar) + 8px);
+  scroll-padding-top: calc(var(--winbar) + 8px);
   scrollbar-color: var(--border-strong) var(--bg);
   scrollbar-width: thin;
 }
@@ -131,86 +130,6 @@ figure {
   background-size: 100% 1px;
 }
 
-/* ---------- chrome: tabline ---------- */
-
-.tabline {
-  position: fixed;
-  z-index: 30;
-  inset: 0 0 auto;
-  display: flex;
-  align-items: stretch;
-  height: var(--tabline);
-  border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
-  font-size: 12px;
-}
-
-.workspace {
-  display: flex;
-  flex: 0 0 var(--explorer);
-  align-items: center;
-  padding: 0 16px;
-  border-right: 1px solid var(--border);
-  color: var(--fg-bright);
-}
-
-.buffers {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.buffers::-webkit-scrollbar {
-  display: none;
-}
-
-.buffers a {
-  position: relative;
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 8px;
-  padding: 0 16px;
-  border-right: 1px solid var(--border);
-  color: var(--comment);
-  transition: color 0.2s, background-color 0.2s;
-}
-
-.buffers a::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: 1px;
-  background: var(--keyword);
-  transform: scaleX(0);
-  transition: transform 0.35s var(--ease);
-}
-
-.buffers a:hover {
-  color: var(--fg);
-}
-
-.buffers a.is-active {
-  background: var(--bg-raised);
-  color: var(--fg-bright);
-}
-
-.buffers a.is-active::after {
-  transform: scaleX(1);
-}
-
-.branch {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 16px;
-  border-left: 1px solid var(--border);
-  color: var(--keyword);
-}
-
 /* ---------- file icons ---------- */
 
 .ico {
@@ -234,16 +153,15 @@ figure {
 .layout {
   display: grid;
   grid-template-columns: var(--explorer) minmax(0, 1fr);
-  padding-top: var(--tabline);
 }
 
 .explorer {
   position: sticky;
-  top: var(--tabline);
+  top: 0;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - var(--tabline) - var(--statusline) - var(--cmdline));
-  height: calc(100dvh - var(--tabline) - var(--statusline) - var(--cmdline));
+  height: calc(100vh - var(--statusline) - var(--cmdline));
+  height: calc(100dvh - var(--statusline) - var(--cmdline));
   border-right: 1px solid var(--border);
   background: var(--bg-panel);
   font-size: 12.5px;
@@ -354,7 +272,7 @@ kbd {
 .winbar {
   position: sticky;
   z-index: 20;
-  top: var(--tabline);
+  top: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -480,7 +398,7 @@ main {
 /* ---------- hero ---------- */
 
 .hero {
-  padding-top: clamp(48px, 10vh, 112px);
+  padding-top: clamp(24px, 5vh, 56px);
 }
 
 .name-line {
@@ -606,7 +524,7 @@ main {
 
 .portrait {
   position: sticky;
-  top: calc(var(--tabline) + var(--winbar) + 24px);
+  top: calc(var(--winbar) + 24px);
   border: 1px solid var(--border);
   background: var(--bg-raised);
 }
@@ -1110,13 +1028,8 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .explorer,
-  .branch {
+  .explorer {
     display: none;
-  }
-
-  .workspace {
-    flex-basis: auto;
   }
 
   main {
@@ -1142,14 +1055,6 @@ main {
     font-size: 13px;
   }
 
-  .workspace {
-    display: none;
-  }
-
-  .buffers a {
-    padding: 0 12px;
-  }
-
   .winbar {
     padding-right: 14px;
   }
@@ -1160,6 +1065,10 @@ main {
 
   .file {
     padding-top: 48px;
+  }
+
+  .hero {
+    padding-top: 24px;
   }
 
   .about {
