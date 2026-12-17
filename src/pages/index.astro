@@ -23,12 +23,13 @@ const experiences = [
     place: 'Dornbirn, remote',
     notes: [
       'Took a new product from concept to MVP and set most of its architecture: Angular and Nx in front, Spring Boot behind.',
-      'Ship production releases on Kubernetes with GitOps (Flux), and write the Java APIs and database migrations when a feature needs them.',
+      'Work across the stack: Java APIs and database migrations alongside the Angular features that use them.',
+      'Ship production releases to Kubernetes through GitOps with Flux.',
       'Built Python pipelines that use LLMs and RAG to read technical documents and create manufacturer product data without manual entry.',
       'Introduced Playwright end-to-end and visual regression tests; build shared Storybook components with the frontend guild.',
       'Review, pair with and mentor the junior engineers on the team.',
     ],
-    stack: ['Angular', 'Nx', 'Playwright', 'Spring Boot', 'Python', 'Kubernetes'],
+    stack: ['Angular', 'Spring Boot', 'Kubernetes', 'Flux', 'Python', 'Playwright'],
     current: true,
   },
   {
@@ -91,9 +92,31 @@ const health = [
   {
     group: 'frontend',
     checks: [
-      ['ok', 'Angular, TypeScript, RxJS, NgRx. Where I’m most at home'],
+      ['ok', 'Angular, TypeScript, RxJS, NgRx'],
+      ['ok', 'React and Next.js, including an app on the App Store'],
       ['ok', 'Nx monorepos, shared libraries, Storybook design systems'],
-      ['ok', 'React and Next.js when the project calls for it'],
+    ],
+  },
+  {
+    group: 'backend',
+    checks: [
+      ['ok', 'Node.js and Express REST APIs in TypeScript'],
+      ['ok', 'PostgreSQL: schemas, migrations, query tuning'],
+    ],
+  },
+  {
+    group: 'on the side',
+    checks: [
+      ['ok', 'Java and Spring Boot APIs'],
+      ['ok', 'Python pipelines with LLMs and RAG'],
+    ],
+  },
+  {
+    group: 'devops & delivery',
+    checks: [
+      ['ok', 'Kubernetes releases with GitOps (Flux)'],
+      ['ok', 'Docker images for services and local environments'],
+      ['ok', 'GitLab CI pipelines that build, test and publish'],
     ],
   },
   {
@@ -101,14 +124,6 @@ const health = [
     checks: [
       ['ok', 'Playwright, Cypress, Jest; visual regression in CI'],
       ['ok', 'Code review, pairing, mentoring'],
-    ],
-  },
-  {
-    group: 'backend & delivery',
-    checks: [
-      ['ok', 'Node/Express, Spring Boot, PostgreSQL'],
-      ['ok', 'Docker, Kubernetes, GitOps with Flux, GitLab CI'],
-      ['ok', 'Python pipelines with LLMs and RAG'],
     ],
   },
   {
@@ -124,8 +139,8 @@ const nameChars = [...name];
 ---
 
 <Layout
-  title="Muhammad Kamran — Senior Software Engineer"
-  description="Senior software engineer in Vorarlberg, Austria. Angular and TypeScript at heart, full stack when the work needs it."
+  title="Muhammad Kamran — Senior Full Stack Engineer"
+  description="Senior full stack engineer in Vorarlberg, Austria. TypeScript, Node.js, Angular, React and PostgreSQL, shipped to Kubernetes."
 >
   <a class="skip-link" href="#main-buffer">Skip to content</a>
 
@@ -176,14 +191,16 @@ const nameChars = [...name];
                 <span class="q" aria-hidden="true">"</span><span class="p comma" aria-hidden="true">,</span>
               </h1>
             </div>
-            <div class="l i1"><span class="prop">role</span><span class="p">:</span> <span class="s">"Senior Software Engineer"</span><span class="p">,</span></div>
+            <div class="l i1"><span class="prop">role</span><span class="p">:</span> <span class="s">"Senior Full Stack Engineer"</span><span class="p">,</span></div>
             <div class="l i1"><span class="prop">based</span><span class="p">:</span> <span class="s">"Vorarlberg, Austria"</span><span class="p">,</span></div>
             <div class="l i1"><span class="prop">now</span><span class="p">:</span> <a class="s link" href="https://platomics.com" target="_blank" rel="noreferrer">"Platomics"</a><span class="p">,</span></div>
-            <div class="l i1"><span class="prop">stack</span><span class="p">: [</span><span class="s">"Angular"</span>, <span class="s">"TypeScript"</span>, <span class="s">"Java"</span>, <span class="s">"Python"</span>, <span class="s">"Kubernetes"</span><span class="p">],</span></div>
+            <div class="l i1"><span class="prop">stack</span><span class="p">: [</span><span class="s">"TypeScript"</span>, <span class="s">"Node.js"</span>, <span class="s">"Angular"</span>, <span class="s">"React"</span>, <span class="s">"PostgreSQL"</span><span class="p">],</span></div>
+            <div class="l i1"><span class="prop">side</span><span class="p">: [</span><span class="s">"Java"</span>, <span class="s">"Python"</span><span class="p">],</span></div>
+            <div class="l i1"><span class="prop">ops</span><span class="p">: [</span><span class="s">"Docker"</span>, <span class="s">"Kubernetes"</span><span class="p">],</span></div>
             <div class="l"><span class="p">{'}'};</span></div>
             <div class="l"></div>
-            <div class="l c prose"><i>// I build web products from the first commit to production.</i></div>
-            <div class="l c prose"><i>// Mostly frontend, often full stack, lately with some LLM plumbing.</i></div>
+            <div class="l c prose"><i>// I build web products end to end: UI, API, database, deploy.</i></div>
+            <div class="l c prose"><i>// Full stack day to day, and I look after the Kubernetes side too.</i></div>
             <div class="l c prose"><i>// A decade in, the part I still like most is when it ships.</i></div>
             <div class="l"></div>
             <div class="l actions">
@@ -206,9 +223,12 @@ const nameChars = [...name];
                 </p>
                 <div class="l"></div>
                 <p class="l prose">
-                  These days I’m a frontend specialist who doesn’t stop at the API boundary. I like
-                  owning a feature from the migration to the last pixel, writing tests that catch real
-                  bugs, and leaving a codebase easier to work in than I found it.
+                  These days I work across the whole stack in TypeScript: Angular or React in front,
+                  Node.js behind, PostgreSQL underneath. Java and Python come out when a project
+                  needs them. I also own how it reaches production,
+                  from Docker images and CI pipelines to Kubernetes releases managed with GitOps.
+                  I like taking a feature from the migration to the deploy, writing tests that catch
+                  real bugs, and leaving a codebase easier to work in than I found it.
                 </p>
                 <div class="l"></div>
                 <p class="l prose">
